@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Fire Light Films — Before Stories Had Screens, They Had Sparks</title>
+    <link rel="icon" type="image/webp" href="/assets/logo.webp" />
+    <meta
+      name="description"
+      content="Fire Light Films — An interactive scroll-driven cinematic journey through humanity's discovery of fire."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&family=Montserrat:wght@800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- 3-zone fixed editorial navigation -->
+    <header class="site-header" id="site-header">
+      <a href="#top" class="brand-lockup" aria-label="Fire Light Films Home">
+        <img
+          src="/assets/logo.webp"
+          alt="Fire Light Films logo"
+          class="brand-logo-img"
+          width="38"
+          height="38"
+        />
+        <span class="brand-wordmark">FIRE LIGHT</span>
+      </a>
+
+      <nav class="chapter-nav" aria-label="Film chapters">
+        <button type="button" class="chapter-link is-active" data-chapter="0" data-progress="0.02">
+          The Spark
+        </button>
+        <button type="button" class="chapter-link" data-chapter="1" data-progress="0.29">
+          The Fire
+        </button>
+        <button type="button" class="chapter-link" data-chapter="2" data-progress="0.415">
+          Shadows
+        </button>
+        <button type="button" class="chapter-link" data-chapter="3" data-progress="0.525">
+          Zoetrope
+        </button>
+        <button type="button" class="chapter-link" data-chapter="4" data-progress="0.652">
+          The Lantern
+        </button>
+        <button type="button" class="chapter-link" data-chapter="5" data-progress="0.798">
+          The Cinema
+        </button>
+        <button type="button" class="chapter-link" data-chapter="6" data-progress="0.985">
+          The Studio
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cta-film-btn" id="open-studio-modal">
+          Start a Film
+        </button>
+      </div>
+    </header>
+
+    <!-- Single fixed full-screen cinematic stage -->
+    <main class="cinematic-stage" id="cinematic-stage" aria-label="Fire Light Films interactive cinema">
+      <canvas id="webgl-canvas" class="webgl-canvas"></canvas>
+
+      <!-- Cinematic poster while initial assets decode -->
+      <div class="cinematic-poster" id="cinematic-poster" role="status" aria-live="polite">
+        <div class="poster-backdrop"></div>
+        <div class="poster-content">
+          <img
+            src="/assets/logo.webp"
+            alt="Fire Light Films"
+            class="poster-logo"
+            width="84"
+            height="84"
+          />
+          <p class="poster-title">Fire Light Films</p>
+          <p class="poster-sub">Preparing film frames</p>
+          <div class="poster-bar">
+            <div class="poster-bar-fill" id="poster-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Non-WebGL / static fallback -->
+      <div class="webgl-fallback" id="webgl-fallback" hidden>
+        <div class="fallback-scene">
+          <img
+            src="/assets/env/desktop/sky_horizon.webp"
+            alt="Prehistoric dusk sky"
+            class="fallback-sky"
+          />
+          <div class="fallback-copy">
+            <h1>Before stories had screens, they had sparks.</h1>
+            <p>THE BIRTH OF FIRE — SHADOWS</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle film vignette & edge framing -->
+      <div class="film-vignette" id="film-vignette" aria-hidden="true"></div>
+
+      <!-- Layer 10: Accessible cinematic typography & scroll cue -->
+      <section class="typography-layer" aria-live="polite">
+        <h1 class="cinematic-quote quote-opening" id="quote-opening">
+          Before stories had screens, they had sparks.
+        </h1>
+
+        <h2 class="cinematic-quote quote-finale" id="quote-finale">
+          THE BIRTH OF FIRE
+        </h2>
+
+        <h2 class="cinematic-quote quote-shadows" id="quote-shadows">
+          03 SHADOW THEATRE — LIGHT LEARNED TO CAST EMPIRES
+        </h2>
+
+        <!-- Section 04: The Zoetrope Editorial Typography -->
+        <div class="zoetrope-editorial" id="zoetrope-editorial" aria-hidden="true">
+          <p class="zoetrope-top-eyebrow" id="zoetrope-top-eyebrow">04 THE ZOETROPE</p>
+
+          <div class="zoetrope-headline-block" id="zoetrope-headline-block">
+            <p class="zoetrope-eyebrow">04 THE ZOETROPE</p>
+            <h2 class="zoetrope-headline">
+              STILL FRAMES<br />
+              BEGAN TO<br />
+              BREATHE.
+            </h2>
+          </div>
+
+          <p class="zoetrope-caption" id="zoetrope-caption">
+            Through spinning slits of brass and wood,<br />
+            motion was captured and set free.
+          </p>
+        </div>
+
+        <h2 class="cinematic-quote quote-lantern" id="quote-lantern">
+          05 THE LANTERN — A BEAM CUT THROUGH THE DUSK.
+        </h2>
+
+        <!-- Section 05: The Lantern Editorial Caption -->
+        <div class="lantern-editorial" id="lantern-editorial" aria-hidden="true">
+          <p class="lantern-caption" id="lantern-caption">
+            Glass lenses gathered oil-lamp flame and threw<br />
+            painted worlds across dark walls.
+          </p>
+        </div>
+
+        <h2 class="cinematic-quote quote-cinema" id="quote-cinema">
+          06 THE CINEMA — A HUNDRED STRANGERS DREAMED AS ONE.
+        </h2>
+
+        <!-- Section 06: The Cinema Editorial Caption -->
+        <div class="cinema-editorial" id="cinema-editorial" aria-hidden="true">
+          <p class="cinema-caption" id="cinema-caption">
+            Twenty-four frames a second turned silver<br />
+            light into shared wonder.
+          </p>
+        </div>
+
+        <!-- Section 07: The Studio Grand Finale Typography -->
+        <div class="studio-editorial" id="studio-editorial" aria-hidden="true">
+          <p class="studio-eyebrow" id="studio-eyebrow">07 THE STUDIO</p>
+
+          <div class="studio-title-block" id="studio-title-block">
+            <h2 class="studio-headline">
+              <span>FIRE LIGHT</span>
+              <span>FILMS</span>
+            </h2>
+            <p class="studio-tagline" id="studio-tagline">
+              Crafting cinema from the first spark.
+            </p>
+          </div>
+        </div>
+
+        <div class="scroll-prompt" id="scroll-prompt">
+          <span class="scroll-prompt-text">Scroll to explore</span>
+          <span class="scroll-prompt-line" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <!-- Compact bottom chapter & timeline bar -->
+      <footer class="chapter-timeline-bar" aria-label="Story chapters and playback">
+        <div class="film-progress-track" aria-hidden="true">
+          <div class="film-progress-fill" id="film-progress-fill"></div>
+        </div>
+
+        <div class="timeline-inner">
+          <div class="timeline-chapters" role="tablist" aria-label="Film timeline chapters">
+            <button type="button" class="timeline-chapter is-active" data-chapter="0" data-progress="0.02">
+              <span class="chapter-num">01</span>
+              <span class="chapter-name"><span class="chapter-prefix">The </span>Spark</span>
+            </button>
+            <button type="button" class="timeline-chapter" data-chapter="1" data-progress="0.29">
+              <span class="chapter-num">02</span>
+              <span class="chapter-name"><span class="chapter-prefix">The </span>Fire</span>
+            </button>
+            <button type="button" class="timeline-chapter" data-chapter="2" data-progress="0.415">
+              <span class="chapter-num">03</span>
+              <span class="chapter-name">Shadows</span>
+            </button>
+            <button type="button" class="timeline-chapter" data-chapter="3" data-progress="0.525">
+              <span class="chapter-num">04</span>
+              <span class="chapter-name">Zoetrope</span>
+            </button>
+            <button type="button" class="timeline-chapter" data-chapter="4" data-progress="0.652">
+              <span class="chapter-num">05</span>
+              <span class="chapter-name"><span class="chapter-prefix">The </span>Lantern</span>
+            </button>
+            <button type="button" class="timeline-chapter" data-chapter="5" data-progress="0.798">
+              <span class="chapter-num">06</span>
+              <span class="chapter-name"><span class="chapter-prefix">The </span>Cinema</span>
+            </button>
+            <button type="button" class="timeline-chapter" data-chapter="6" data-progress="0.985">
+              <span class="chapter-num">07</span>
+              <span class="chapter-name">Studio</span>
+            </button>
+          </div>
+
+          <button type="button" class="play-film-btn" id="play-film-btn" aria-pressed="false">
+            <svg class="play-icon" id="play-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+              <path d="M2.5 1.5L10.5 6L2.5 10.5V1.5Z" />
+            </svg>
+            <svg class="pause-icon" id="pause-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden>
+              <rect x="2" y="1.5" width="3" height="9" rx="0.6" />
+              <rect x="7" y="1.5" width="3" height="9" rx="0.6" />
+            </svg>
+            <span id="play-film-label">Play<span class="play-film-extra"> Film</span></span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Start a Film / Upcoming Chapter Studio Modal -->
+      <div class="studio-modal-backdrop" id="studio-modal" hidden role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
+        <div class="studio-modal-panel">
+          <div class="studio-modal-head">
+            <div>
+              <p class="studio-modal-kicker" id="studio-modal-kicker">Fire Light Films Studio</p>
+              <h2 class="studio-modal-title" id="studio-modal-title">Start a Film</h2>
+            </div>
+            <button type="button" class="studio-modal-close" id="close-studio-modal" aria-label="Close dialog">×</button>
+          </div>
+
+          <p class="studio-modal-desc" id="studio-modal-desc">
+            Tell us about the story you want to bring into the light — brand films, interactive experiences, or cinema campaigns.
+          </p>
+
+          <form class="studio-form" id="studio-form">
+            <label class="studio-field">
+              <span>Your name</span>
+              <input type="text" name="name" required placeholder="Alex Rivera" autocomplete="name" />
+            </label>
+            <label class="studio-field">
+              <span>Email</span>
+              <input type="email" name="email" required placeholder="alex@studio.com" autocomplete="email" />
+            </label>
+            <label class="studio-field">
+              <span>Story concept</span>
+              <textarea name="brief" rows="3" required placeholder="Share your timeline, medium, and vision..."></textarea>
+            </label>
+            <div class="studio-form-actions">
+              <button type="button" class="studio-secondary-btn" id="cancel-studio-modal">Cancel</button>
+              <button type="submit" class="cta-film-btn">Send Inquiry</button>
+            </div>
+          </form>
+
+          <div class="studio-success" id="studio-success" hidden>
+            <p class="studio-success-title">Inquiry received</p>
+            <p class="studio-success-copy">Our producers have your brief and will reply within one business day.</p>
+            <button type="button" class="cta-film-btn" id="done-studio-modal">Back to Film</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional VFX Chroma-Key Calibration Drawer (toggled via 'K' key or ?chroma=1) -->
+      <aside class="chroma-inspector" id="chroma-inspector" hidden aria-label="Chroma key shader controls">
+        <div class="inspector-head">
+          <span>Chroma-Key Shader</span>
+          <button type="button" id="inspector-close" aria-label="Close shader controls">×</button>
+        </div>
+        <label>
+          <span>Similarity</span>
+          <input type="range" id="ctrl-similarity" min="0.15" max="0.65" step="0.01" value="0.44" />
+        </label>
+        <label>
+          <span>Edge Softness</span>
+          <input type="range" id="ctrl-smoothness" min="0.01" max="0.25" step="0.005" value="0.085" />
+        </label>
+        <label>
+          <span>Spill Suppression</span>
+          <input type="range" id="ctrl-spill" min="0.0" max="1.0" step="0.02" value="0.94" />
+        </label>
+        <label>
+          <span>Edge Color Correct</span>
+          <input type="range" id="ctrl-edge" min="0.0" max="1.0" step="0.02" value="0.85" />
+        </label>
+        <label>
+          <span>Alpha Opacity</span>
+          <input type="range" id="ctrl-alpha" min="0.2" max="1.0" step="0.02" value="1.0" />
+        </label>
+      </aside>
+    </main>
+
+    <!-- Single continuous scroll track driving master progress P (0 -> 1) -->
+    <div id="top" class="scroll-track" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

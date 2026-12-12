@@ -1,11 +1,16 @@
-<div align="center">
+# Fire Light Films — Scroll-driven 3D cinematic website
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Vite + TypeScript + Three.js + GSAP + Lenis.
 
-  <h1>Built with AI Studio</h2>
+## Run locally
+```bash
+npm install
+npm run dev
+```
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Build for hosting
+```bash
+npm run build   # output in /dist — upload its contents to your web host
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+Static assets live in `public/assets` (served from `/assets/...`).
